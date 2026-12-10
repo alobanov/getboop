@@ -13,6 +13,8 @@
 - [A private diary app with no account](https://alobanov.github.io/getboop/private-diary-no-account/): no sign-up, entries kept on the phone, the iCloud copy and backup file, the lock, and what the app does send
 - [A diary that turns your photos into sketches](https://alobanov.github.io/getboop/photo-to-sketch-diary/): how Autosketch draws a photo in pen or crayon on the phone itself
 - [A travel journal that turns your trips into stamps](https://alobanov.github.io/getboop/travel-journal-stamps/): Travels: a city per day as a postage stamp, the globe, the stamp album, trips from before, and what happens to the places you choose
+- [A Day One alternative without a subscription](https://alobanov.github.io/getboop/day-one-alternative/): Boop Diary and Day One side by side (price model, devices, account, where entries live, photos, drawing, habits, mood, travel, export), where Day One is better and where Boop differs
+- [A Daylio alternative with sketches, photos and habits](https://alobanov.github.io/getboop/daylio-alternative/): Boop Diary and Daylio side by side, where Daylio is better (mood statistics, Android) and where Boop differs (sketches, a drawn year, travel stamps)
 
 ## FAQ in other languages
 
