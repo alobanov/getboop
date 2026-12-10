@@ -1,0 +1,27 @@
+# Boop Diary
+
+> Boop Diary (Boop) is a diary and habit tracker for iPhone and iPad (iOS 17 or later) by an independent developer, Aleksei Lobanov. Each day gets a few lines, a mood, photos, sketches and ticked habits, and becomes a small doodle on one page of the year. Travels turn the city a day was in into a postage stamp on a little globe. There is no account and no ads: the diary stays on the phone, with an optional copy in the user's own iCloud Drive. It is free to download; Boop Plus (weekly, monthly, yearly or once for good) adds more habits, travel stamps past the first five, widgets, the iCloud copy and more. App Store: https://apps.apple.com/app/id6818434144
+
+## Main pages
+
+- [Boop Diary](https://alobanov.github.io/getboop/): the landing page: Travels, how the diary works, every feature, the streak pot, the inhabitants of the margins and what Boop Plus adds
+- [FAQ](https://alobanov.github.io/getboop/faq/): short answers on sign-up, where entries are kept, privacy, Autosketch, iPad, habits and mood, moving to a new phone, Face ID lock and languages
+- [What's new](https://alobanov.github.io/getboop/changelog/): the changelog, every released version with its date and what changed
+
+## Answer pages
+
+- [A private diary app with no account](https://alobanov.github.io/getboop/private-diary-no-account/): no sign-up, entries kept on the phone, the iCloud copy and backup file, the lock, and what the app does send
+- [A diary that turns your photos into sketches](https://alobanov.github.io/getboop/photo-to-sketch-diary/): how Autosketch draws a photo in pen or crayon on the phone itself
+- [A travel journal that turns your trips into stamps](https://alobanov.github.io/getboop/travel-journal-stamps/): Travels: a city per day as a postage stamp, the globe, the stamp album, trips from before, and what happens to the places you choose
+
+## FAQ in other languages
+
+- [日本語 FAQ](https://alobanov.github.io/getboop/ja/faq/): the FAQ in Japanese
+- [繁體中文 FAQ](https://alobanov.github.io/getboop/zh-hant/faq/): the FAQ in Traditional Chinese
+- [한국어 FAQ](https://alobanov.github.io/getboop/ko/faq/): the FAQ in Korean
+- [Русский FAQ](https://alobanov.github.io/getboop/ru/faq/): the FAQ in Russian
+
+## Policies and help
+
+- [Privacy policy](https://alobanov.github.io/getboop/privacy/): what stays on the device, the anonymous statistics and crash reports, purchases, iCloud, weather, places and song recognition
+- [Support](https://alobanov.github.io/getboop/support/): how to reach the developer and answers to common problems
