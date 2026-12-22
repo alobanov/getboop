@@ -461,3 +461,30 @@ document.querySelectorAll('.phone.tilt').forEach((phone) => {
     redraw();
   });
 })();
+
+// The leaf by the headline: the last two weeks a day at a time, each doodle drawn by the pen,
+// resting on today before it goes round again. Still while hidden, away or motion is reduced.
+(() => {
+  const leaf = document.getElementById('leaf');
+  if (!leaf || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const run = [['d5', '#FF6B5E'], ['d64', '#4AA8F0'], ['d74', '#FFA23A'], ['d99', '#B07A4F'], ['d98', '#3FB27F'], ['d43', '#8B6CF0'], ['d65', '#F06FB3'], ['d117', '#E7B92F'], ['d58', '#2B3AC9'], ['d54', '#2FB5B0'], ['d48', '#F06FB3'], ['d72', '#FF6B5E'], ['d94', '#4AA8F0'], ['d85', '#2B3AC9']];
+  const label = leaf.querySelector('small'), use = leaf.querySelector('use');
+  let i = 0, seen = true;
+  const next = () => {
+    const last = i === run.length - 1;
+    if (seen && !document.hidden) {
+      const day = new Date();
+      day.setDate(day.getDate() - (run.length - 1 - i));
+      label.textContent = last ? 'Today' : day.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+      leaf.style.setProperty('--c', run[i][1]);
+      use.setAttribute('href', `img/doodles.svg#${run[i][0]}`);
+      leaf.classList.remove('drawing');
+      void leaf.offsetWidth;
+      leaf.classList.add('drawing');
+      i = (i + 1) % run.length;
+    }
+    setTimeout(next, last ? 5200 : 2600);
+  };
+  new IntersectionObserver(([entry]) => { seen = entry.isIntersecting; }).observe(leaf);
+  next();
+})();

@@ -768,3 +768,21 @@ img.app-icon { display: block; object-fit: cover; }
 .sheet-plus > p { color: #5A4A2C; }
 .sheet-plus li svg { stroke: var(--coral); }
 @media (min-width: 800px) { .sheets { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 0; align-items: start; } .sheet { transform: rotate(-1.2deg); margin-top: 26px; } .sheet-plus { transform: rotate(1.2deg); margin: 0 0 0 -14px; } }
+
+/* The hero on plain paper: no light behind it, the bar clear until the page moves, a poster
+   of a headline, and beside its last words a leaf where day after day gets its doodle. */
+.hero-band::before { content: none; }
+.topbar.clear { transition: box-shadow 0.25s ease, background 0.25s ease; }
+.topbar.clear:not(.scrolled) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.brand img { width: 40px; height: 40px; border-radius: 10px; transform: rotate(-5deg); box-shadow: 0 0 0 2.5px #fff, var(--shadow-sm); }
+.hero .pill { text-decoration: none; }
+.hero h1 { margin: 20px 0 clamp(28px, 0.34em, 42px); font-size: min(19.4vw, 7.6rem); line-height: 1; }
+@media (min-width: 940px) { .hero h1 { font-size: clamp(5.7rem, 9.8vw, 7.6rem); } }
+.hero .sub { max-width: 27em; text-wrap: pretty; }
+.leaf { position: absolute; left: calc(100% + 0.36em); bottom: -0.06em; width: 0.96em; line-height: 1; padding: 0.07em 0.09em 0.09em; background: #fff; border-radius: 4px; box-shadow: var(--shadow); transform: rotate(5deg); -webkit-text-stroke: 0; }
+.leaf::before { content: ""; position: absolute; top: -0.08em; left: 50%; width: 0.4em; height: 0.14em; transform: translateX(-50%) rotate(-4deg); background: rgba(74, 168, 240, 0.5); }
+.leaf small { display: block; padding-top: 0.25em; font: 400 max(0.13em, 11px)/1.2 var(--pen); letter-spacing: 0; text-align: center; color: var(--muted); }
+.hl .leaf svg { position: static; display: block; width: 100%; height: auto; aspect-ratio: 1; fill: none; stroke: var(--c, #2B3AC9); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
+.hl .leaf svg path { animation: none; }
+.leaf.drawing svg { animation: leaf-draw 1.5s cubic-bezier(0.4, 0, 0.3, 1) both; }
+@keyframes leaf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
