@@ -15,11 +15,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;700&family=Pangolin&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=202612051200">
+<link rel="stylesheet" href="style.css?v=202612221800">
 <!-- .reveal only starts hidden once this proves script actually runs, so a blocked or
      failed app.js never leaves the page's content stuck invisible. -->
 <script>document.documentElement.classList.add('js');</script>
-<script src="app.js?v=202611032200" defer></script>
+<script src="app.js?v=202612221800" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -111,7 +111,7 @@
 <feMerge><feMergeNode in="shadow"/><feMergeNode in="backing"/><feMergeNode in="SourceGraphic"/></feMerge>
 </filter>
 </defs></svg>
-<header class="topbar" id="topbar"><div class="wrap top"><a class="brand" href=".">Boop</a><nav aria-label="Sections"><a class="link" href="#travels">Travels</a><a class="link" href="#how">How it works</a><a class="link" href="#everything">Features</a><a class="link" href="#inhabitants">Inhabitants</a><a class="link" href="#plus">Plus</a><a class="link" href="changelog/">What&#8217;s new</a><a class="link" href="support/">Support</a><a class="store small" href="https://apps.apple.com/app/apple-store/id6818434144?pt=129545407&amp;ct=getboop_home_bar&amp;mt=8" aria-label="Download Boop on the App Store"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.07 10.63c-.02-2.33 1.9-3.45 1.99-3.51-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.05-.8-1.57.03-3.02.92-3.83 2.33-1.63 2.83-.42 7.02 1.17 9.32.78 1.12 1.71 2.38 2.93 2.34 1.18-.05 1.62-.76 3.05-.76 1.42 0 1.82.76 3.06.74 1.27-.03 2.07-1.14 2.84-2.27.9-1.31 1.27-2.58 1.29-2.64-.03-.01-2.47-.95-2.49-3.77zM11.77 3.79c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.62-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.11-.53 2.76-1.32z"/></svg><span class="store-text"><small>Download on the</small><b>App Store</b></span></span></a></nav></div></header>
+<header class="topbar" id="topbar"><div class="wrap top"><a class="brand" href=".">Boop</a><nav aria-label="Sections"><a class="link" href="#how">How it works</a><a class="link" href="#travels">Travels</a><a class="link" href="#everything">Features</a><a class="link" href="#inhabitants">Inhabitants</a><a class="link" href="#plus">Plus</a><a class="link" href="changelog/">What&#8217;s new</a><a class="link" href="support/">Support</a><a class="store small" href="https://apps.apple.com/app/apple-store/id6818434144?pt=129545407&amp;ct=getboop_home_bar&amp;mt=8" aria-label="Download Boop on the App Store"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.07 10.63c-.02-2.33 1.9-3.45 1.99-3.51-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.05-.8-1.57.03-3.02.92-3.83 2.33-1.63 2.83-.42 7.02 1.17 9.32.78 1.12 1.71 2.38 2.93 2.34 1.18-.05 1.62-.76 3.05-.76 1.42 0 1.82.76 3.06.74 1.27-.03 2.07-1.14 2.84-2.27.9-1.31 1.27-2.58 1.29-2.64-.03-.01-2.47-.95-2.49-3.77zM11.77 3.79c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.62-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.11-.53 2.76-1.32z"/></svg><span class="store-text"><small>Download on the</small><b>App Store</b></span></span></a></nav></div></header>
 <div class="hero-band">
 <div class="wrap">
 
@@ -143,26 +143,27 @@
 
 <main>
 <div class="wrap">
-<section class="section travels" id="travels" aria-labelledby="travels-title">
-<div class="travels-head reveal">
-<p class="kicker"><span class="new-tag">New</span>In version 1.0.19, out now</p>
-<h2 id="travels-title">Your diary<br>went <span class="hl">travelling.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 25 2, 55 3, 98 5"/></svg></span></h2>
-<p class="sub">Mark which city a day was in, and its photo becomes a postage stamp. Your stamps gather on a little globe, and every country you&#8217;ve been to fills with watercolour.</p>
+<section class="section year" id="draw" aria-labelledby="draw-title">
+<div class="year-head">
+<div class="year-words reveal">
+<h2 id="draw-title">Go on,<br>draw today.</h2>
+<p class="sub">A year in Boop looks like this: a doodle for every day. The last square is today, and it&#8217;s empty.</p>
 </div>
-<div class="travels-shots reveal">
-<figure><img src="img/travel_globe.webp" width="600" height="1305" alt="My travels in Boop: a little globe of Europe with stamps piled on the cities, and counters of countries, cities and continents." loading="lazy"></figure>
-<figure><img src="img/travel_album.webp" width="600" height="1305" alt="The stamp album in Boop: a grid of postage stamps made from photos of cities, by year." loading="lazy"></figure>
-<figure><img src="img/travel_postcard.webp" width="600" height="1305" alt="A day&#8217;s postcard in Boop: the day&#8217;s note beside a postmarked stamp, with the weather, the mood and the song under it." loading="lazy"></figure>
+<div class="pad reveal" id="pad">
+<div class="pad-sheet"><p class="pad-date" id="pad-date">Today</p><svg id="pad-ink" viewBox="0 0 40 40" role="img" aria-label="A blank square to draw today&#8217;s doodle in"></svg><p class="pad-hint" id="pad-hint" aria-hidden="true">draw here</p></div>
+<div class="pad-side">
+<div class="pad-pens" id="pad-pens" role="group" aria-label="Pen colour"></div>
+<button type="button" class="pad-put" id="pad-put" disabled>Put it in the year</button>
+<div class="pad-more"><button type="button" id="pad-pick">Pick one for me</button><button type="button" id="pad-clear">Start over</button></div>
+<div class="pad-done" id="pad-done" hidden><p role="status" id="pad-said"></p><a class="store small" href="https://apps.apple.com/app/apple-store/id6818434144?pt=129545407&amp;ct=getboop_home_year&amp;mt=8" aria-label="Download Boop on the App Store"><svg viewBox="0 0 17 20" aria-hidden="true"><path fill="currentColor" d="M14.07 10.63c-.02-2.33 1.9-3.45 1.99-3.51-1.08-1.58-2.77-1.8-3.37-1.82-1.43-.15-2.8.84-3.53.84-.73 0-1.85-.82-3.05-.8-1.57.03-3.02.92-3.83 2.33-1.63 2.83-.42 7.02 1.17 9.32.78 1.12 1.71 2.38 2.93 2.34 1.18-.05 1.62-.76 3.05-.76 1.42 0 1.82.76 3.06.74 1.27-.03 2.07-1.14 2.84-2.27.9-1.31 1.27-2.58 1.29-2.64-.03-.01-2.47-.95-2.49-3.77zM11.77 3.79c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.62-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.11-.53 2.76-1.32z"/></svg><span class="store-text"><small>Download on the</small><b>App Store</b></span></span></a><button type="button" id="pad-again">Draw it again</button></div>
 </div>
-<ul class="all reveal">
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_155"/></svg></span><span>A little globe: countries in watercolour, each with a map of its own</span></li>
-<li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_143"/></svg></span><span>Tap a stamp for the day&#8217;s postcard: a postmark, the weather, the mood and the song</span></li>
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#book"/></svg></span><span>A stamp album by month, by year, by country or as one grid</span></li>
-<li><span class="spot" style="--c:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#camera"/></svg></span><span>Trips from before go in too: the country, the city and when</span></li>
-<li><span class="spot" style="--c:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_166"/></svg></span><span>14 stamp styles, white, cream or kraft paper, rubbed till well-travelled</span></li>
-<li><span class="spot" style="--c:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#brush"/></svg></span><span>The photo as a crayon or outline drawing</span></li>
-</ul>
-<p class="travels-more reveal">Five stamps are free, more come with Plus. <a href="changelog/#v1.0.19">Everything new in 1.0.19 &#8594;</a></p>
+</div>
+</div>
+<div class="year-page reveal" id="year-page">
+<canvas id="year-canvas" role="img" aria-label="A sample year in Boop: 365 small doodles in ten colours, one for each day, the last square left for today."></canvas>
+<svg class="year-today" id="year-today" viewBox="0 0 40 40" aria-hidden="true"><path pathLength="1" d="M21 3 C 9 2.5, 2.5 9, 3 20.5 C 3.5 32, 11 37.5, 21.5 37 C 32 36.5, 37.6 29, 37 19 C 36.4 9, 29 2.5, 16.5 4.2"/></svg>
+<div class="year-peek" id="year-peek" aria-hidden="true"><svg viewBox="0 0 40 40"></svg><span></span></div>
+</div>
 </section>
 
 <section class="section" id="how">
@@ -173,7 +174,6 @@
 <div class="tour-track">
 <article id="tour-0" role="tabpanel" aria-roledescription="slide" aria-label="1 of 5" class="frow slide active" style="--tint:#FFA23A">
 <div class="frow-text">
-<p class="frow-num">01 / 05</p>
 <h3>A page for every day.</h3>
 <p class="note">Write what happened, pick a mood, drop in photos. The day gets a doodle of its own, or any of two hundred others.</p>
 <ul class="all frow-list"><li><span class="spot" style="--c:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#flower"/></svg></span><span>A mood: 15 faces that blink and hop</span></li><li><span class="spot" style="--c:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#camera"/></svg></span><span>Photos in a pile, sketches beside the words</span></li><li><span class="spot" style="--c:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#palette"/></svg></span><span>Your own sheet, crumpled, kraft or torn</span></li></ul>
@@ -185,7 +185,6 @@
 </article>
 <article id="tour-1" role="tabpanel" aria-roledescription="slide" aria-label="2 of 5" class="frow slide flip" style="--tint:#3FB27F">
 <div class="frow-text">
-<p class="frow-num">02 / 05</p>
 <h3>Trace a photo, keep the sketch.</h3>
 <p class="note">Draw over a photo of the day, or tap Autosketch and the phone draws it, in pen or in crayon. The photo goes, the sketch stays.</p>
 <ul class="all frow-list"><li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#brush"/></svg></span><span>A pen, a crayon, an eraser, undo</span></li><li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#star"/></svg></span><span>Autosketch, done on the phone itself</span></li><li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#pencil"/></svg></span><span>Up to three sketches a day</span></li></ul>
@@ -197,7 +196,6 @@
 </article>
 <article id="tour-2" role="tabpanel" aria-roledescription="slide" aria-label="3 of 5" class="frow slide" style="--tint:#8B6CF0">
 <div class="frow-text">
-<p class="frow-num">03 / 05</p>
 <h3>Habits that color your days.</h3>
 <p class="note">Give each habit a color. Do it, and the day&#8217;s doodle takes it on: the year shows at a glance what you kept up.</p>
 <ul class="all frow-list"><li><span class="spot" style="--c:#2FB5B0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#water"/></svg></span><span>A tick, a count, minutes or a checklist</span></li><li><span class="spot" style="--c:#FF6B5E" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#run"/></svg></span><span>Steps from Apple Health</span></li><li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#hourglass"/></svg></span><span>Statistics by month, and slip days</span></li></ul>
@@ -209,7 +207,6 @@
 </article>
 <article id="tour-3" role="tabpanel" aria-roledescription="slide" aria-label="4 of 5" class="frow slide flip" style="--tint:#4AA8F0">
 <div class="frow-text">
-<p class="frow-num">04 / 05</p>
 <h3>Your month in photos and doodles.</h3>
 <p class="note">The month shows each day by its photo, sketch or doodle. When it ends, Boop sums it up in one picture to share.</p>
 <ul class="all frow-list"><li><span class="spot" style="--c:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#camera"/></svg></span><span>Each day by its photo, sketch or doodle</span></li><li><span class="spot" style="--c:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#envelope"/></svg></span><span>A recap picture when the month is done</span></li><li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#star"/></svg></span><span>Your best drawings and longest streak in it</span></li></ul>
@@ -221,7 +218,6 @@
 </article>
 <article id="tour-4" role="tabpanel" aria-roledescription="slide" aria-label="5 of 5" class="frow slide" style="--tint:#3FB27F">
 <div class="frow-text">
-<p class="frow-num">05 / 05</p>
 <h3>A pot that blooms with your streak.</h3>
 <p class="note">A leaf for every day in a row, and a flower at each milestone. The pot sneezes, giggles and has visitors. Miss a day and nothing dies: the old streak stays beside it in pencil. Fill the missed days in later and the streak joins up again.</p>
 <ul class="all frow-list"><li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#leaf"/></svg></span><span>A leaf for every day you write</span></li><li><span class="spot" style="--c:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#flower"/></svg></span><span>A daisy, a tulip, a poppy and a sunflower</span></li><li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#gift"/></svg></span><span>Visitors and a shelf of things it earns</span></li></ul>
@@ -236,31 +232,34 @@
 </div>
 </section>
 
+<section class="section travels" id="travels" aria-labelledby="travels-title">
+<div class="travels-head reveal">
+<h2 id="travels-title">Your diary<br>went <span class="hl">travelling.<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 7 C 25 2, 55 3, 98 5"/></svg></span></h2>
+<p class="sub">Mark which city a day was in, and its photo becomes a postage stamp. Your stamps gather on a little globe, and every country you&#8217;ve been to fills with watercolour.</p>
+</div>
+<div class="travels-shots reveal">
+<div class="shot"><figure><img src="img/travel_globe.webp" width="600" height="1305" alt="My travels in Boop: a little globe of Europe with stamps piled on the cities, and counters of countries, cities and continents." loading="lazy"></figure><h3>A globe</h3><p>Every country you&#8217;ve been to fills with watercolour. Trips from before Boop go in too.</p></div>
+<div class="shot"><figure><img src="img/travel_album.webp" width="600" height="1305" alt="The stamp album in Boop: a grid of postage stamps made from photos of cities, by year." loading="lazy"></figure><h3>An album</h3><p>By month, by year, by country or all at once, in 14 styles of stamp, on white, cream or kraft paper.</p></div>
+<div class="shot"><figure><img src="img/travel_postcard.webp" width="600" height="1305" alt="A day&#8217;s postcard in Boop: the day&#8217;s note beside a postmarked stamp, with the weather, the mood and the song under it." loading="lazy"></figure><h3>A postcard</h3><p>Tap a stamp for its day: a postmark, the weather, the mood and the song.</p></div>
+</div>
+<p class="travels-more reveal">Five stamps are free, more come with Plus. <a href="travel-journal-stamps/">More about Travels</a></p>
+</section>
+
 <section class="section center" id="everything">
 <div class="scribbled reveal"><h2>And everything else.</h2><p class="scribble " style="top:-6px;right:-150px;--r:6deg" aria-hidden="true"><svg style="transform:scaleY(-1) rotate(10deg)" viewBox="0 0 60 40" aria-hidden="true"><path d="M56 30 C 44 36, 22 34, 10 16"/><path d="M6 25 L 9 14 L 19 17"/></svg><span>yes, all of it</span></p></div>
-<ul class="all reveal">
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#book"/></svg></span><span>Your year on one page, and a month, a list and a day</span></li>
-<li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#star"/></svg></span><span>A doodle a day, 200+ to pick from</span></li>
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_155"/></svg></span><span>Travels: a stamp for every city, on a little globe</span></li>
-<li><span class="spot" style="--c:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#flower"/></svg></span><span>A mood for every day, 15 faces</span></li>
-<li><span class="spot" style="--c:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#palette"/></svg></span><span>Ready looks: paper, ink and font in one tap</span></li>
-<li><span class="spot" style="--c:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#camera"/></svg></span><span>Photos in a pile, sketches beside the words</span></li>
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#brush"/></svg></span><span>Autosketch: tap it and a photo becomes a sketch</span></li>
-<li><span class="spot" style="--c:#2FB5B0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#water"/></svg></span><span>Habits with a tick, a count, minutes or a checklist</span></li>
-<li><span class="spot" style="--c:#FF6B5E" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#run"/></svg></span><span>Steps from Apple Health</span></li>
-<li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#coffee"/></svg></span><span>Bad habits with a limit</span></li>
-<li><span class="spot" style="--c:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#hourglass"/></svg></span><span>Statistics by month, week and habit</span></li>
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#leaf"/></svg></span><span>A streak pot that blooms</span></li>
-<li><span class="spot" style="--c:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#mouse"/></svg></span><span>15 inhabitants of the margins</span></li>
-<li><span class="spot" style="--c:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#envelope"/></svg></span><span>A month recap and a day poster to share</span></li>
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#moon"/></svg></span><span>The day&#8217;s weather beside the date</span></li>
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#home"/></svg></span><span>6 widgets for the Home Screen</span></li>
-<li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#alarm"/></svg></span><span>A reminder that guards your streak</span></li>
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#key"/></svg></span><span>A lock with a code and Face ID</span></li>
-<li><span class="spot" style="--c:#E7B92F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#lamp"/></svg></span><span>A copy in your own iCloud, or a backup file</span></li>
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#pencil"/></svg></span><span>iPhone, iPad and iPhone Duo</span></li>
-<li><span class="spot" style="--c:#FF6B5E" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#bells"/></svg></span><span>Eleven languages</span></li>
-<li><span class="spot" style="--c:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#gift"/></svg></span><span>No account, no ads</span></li>
+<ul class="bits reveal">
+<li><span class="sticker" style="stroke:#F06FB3" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_134"/></svg></span><b>A song for the day</b><span>Any song, on the page beside your words.</span></li>
+<li><span class="sticker" style="stroke:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#palette"/></svg></span><b>Ready looks</b><span>Paper, ink and font in one tap.</span></li>
+<li><span class="sticker" style="stroke:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_135"/></svg></span><b>Search</b><span>By word, photo, sketch, song or city.</span></li>
+<li><span class="sticker" style="stroke:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#coffee"/></svg></span><b>Bad habits</b><span>With a limit, and slip days on record.</span></li>
+<li><span class="sticker" style="stroke:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_050"/></svg></span><b>The weather</b><span>Beside the date, every day.</span></li>
+<li><span class="sticker" style="stroke:#FF6B5E" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_168"/></svg></span><b>Posters</b><span>A day or a whole month, ready to share.</span></li>
+<li><span class="sticker" style="stroke:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#home"/></svg></span><b>Six widgets</b><span>The year, the pot and more on the Home Screen.</span></li>
+<li><span class="sticker" style="stroke:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#alarm"/></svg></span><b>A reminder</b><span>It speaks up when your streak needs you.</span></li>
+<li><span class="sticker" style="stroke:#E7B92F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#key"/></svg></span><b>A lock</b><span>A code and Face ID.</span></li>
+<li><span class="sticker" style="stroke:#2FB5B0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#d118"/></svg></span><b>A safe copy</b><span>In your own iCloud, or as a file.</span></li>
+<li><span class="sticker" style="stroke:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#book"/></svg></span><b>Every screen</b><span>iPhone, iPad and iPhone Duo.</span></li>
+<li><span class="sticker" style="stroke:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#d80"/></svg></span><b>Eleven languages</b><span>From English to Japanese.</span></li>
 </ul>
 </section>
 
@@ -286,20 +285,11 @@
 
 <div class="wrap">
 <section class="section plus" id="plus" aria-labelledby="plus-title">
-<div class="plus-head reveal"><p class="kicker">Boop Plus</p>
-<h2 id="plus-title">Free to use.<br>Plus for more.</h2>
-<p class="note">The diary, the doodles, three habits, five travel stamps, the pot and the inhabitants are free, for good. Plus adds the rest, by the week, month or year, or once for good.</p></div>
-<ul class="all reveal">
-<li><span class="spot" style="--c:#8B6CF0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#palette"/></svg></span><span>Six more ready looks and every font</span></li>
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#pencil"/></svg></span><span>Torn, stamped and crumpled sheets, washi tape</span></li>
-<li><span class="spot" style="--c:#FFA23A" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#hourglass"/></svg></span><span>Statistics by month and slip days</span></li>
-<li><span class="spot" style="--c:#2FB5B0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#water"/></svg></span><span>As many habits as you like</span></li>
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#home"/></svg></span><span>6 widgets for the Home Screen</span></li>
-<li><span class="spot" style="--c:#E7B92F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#lamp"/></svg></span><span>A copy of your diary in your iCloud</span></li>
-<li><span class="spot" style="--c:#2B3AC9" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#brush"/></svg></span><span>Autosketch past three drawings</span></li>
-<li><span class="spot" style="--c:#4AA8F0" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/doodles.svg#moon"/></svg></span><span>Rain, snow and storms over the page</span></li>
-<li><span class="spot" style="--c:#3FB27F" aria-hidden="true"><svg viewBox="0 0 40 40"><use href="img/whats_new.svg#doodle_155"/></svg></span><span>Travel stamps past the first five</span></li>
-</ul>
+<div class="plus-head reveal"><h2 id="plus-title">Free to use.<br>Plus for more.</h2></div>
+<div class="sheets reveal">
+<div class="sheet"><h3>Boop</h3><p>Free, for good.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>The diary, photos and sketches</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>200+ doodles and 15 moods</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>Three habits, steps among them</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>Three Autosketch drawings</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>Five travel stamps</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>The streak pot and the inhabitants</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>A code and Face ID</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 C 6.5 15, 8 17, 9.5 19.5 C 12 13, 15.5 8, 20.5 4.5"/></svg><span>A backup file</span></li></ul></div>
+<div class="sheet sheet-plus"><h3>Boop Plus</h3><p>By the week, month or year, or once for good.</p><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>As many habits as you like</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Autosketch without a limit</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Every travel stamp</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Six more ready looks and every font</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Torn, stamped and crumpled sheets, washi tape</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Statistics by month and slip days</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Six widgets for the Home Screen</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>Rain, snow and storms over the page</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5 L12.3 19.5 M4.5 12.2 L19.5 11.8"/></svg><span>A copy of your diary in your iCloud</span></li></ul></div>
+</div>
 </section>
 
 <section class="section center faq" id="faq">

@@ -689,3 +689,82 @@ img.app-icon { display: block; object-fit: cover; }
   .travels-shots figure:nth-child(2) { transform: rotate(1.5deg); }
   .travels .all { margin-top: 28px; }
 }
+
+/* Draw today: a sample year of doodles laid out whole, its last square left for the visitor.
+   The pad is a sheet taped beside the words; what is drawn on it flies into the square. */
+.year { display: none; }
+.js .year { display: block; }
+.year-head { display: grid; gap: 32px; align-items: end; }
+@media (min-width: 900px) { .year-head { grid-template-columns: minmax(0, 1fr) auto; gap: 64px; } }
+.year-words .sub { margin: 16px 0 0; max-width: 28em; text-wrap: pretty; }
+.pad { display: flex; gap: 26px; align-items: center; }
+.pad-sheet { position: relative; flex: none; width: 232px; padding: 12px 12px 14px; background: #fff; border-radius: 4px; box-shadow: var(--shadow); transform: rotate(-2.5deg); }
+.pad-sheet::before { content: ""; position: absolute; z-index: 1; top: -11px; left: 50%; width: 84px; height: 23px; transform: translateX(-50%) rotate(3deg); background: rgba(246, 201, 69, 0.75); }
+.pad-date { white-space: nowrap; margin: 4px 0 8px; font: 400 1.05rem/1 var(--pen); color: var(--muted); }
+.pad-sheet svg { display: block; width: 100%; aspect-ratio: 1; touch-action: none; cursor: crosshair; border-radius: 3px;
+  background: linear-gradient(rgba(43, 58, 201, 0.09) 1px, transparent 1px) 0 -1px / 20.8px 20.8px, linear-gradient(90deg, rgba(43, 58, 201, 0.09) 1px, transparent 1px) -1px 0 / 20.8px 20.8px, #FDFCF8; }
+.pad-sheet path, .year-peek path, .year-fly path { fill: none; stroke: var(--c); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.pad-hint { position: absolute; inset: auto 0 38%; margin: 0; text-align: center; font: 400 1.5rem/1 var(--pen); color: rgba(23, 24, 29, 0.32); pointer-events: none; transform: rotate(-4deg); }
+.pad.drawn .pad-hint { display: none; }
+.pad-side { display: grid; gap: 14px; justify-items: start; }
+.pad-side button { font-family: var(--font); cursor: pointer; }
+.pad-side button:focus-visible, .tour button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.pad-pens { display: grid; grid-template-columns: repeat(5, 32px); gap: 8px; }
+.pad-pens button { width: 32px; height: 32px; padding: 0; border: 4px solid transparent; border-radius: 50%; background: var(--c) content-box; transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1); }
+.pad-pens button[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--c); }
+.pad-pens button:hover { transform: scale(1.12); }
+.pad-put { padding: 13px 20px; border: 0; border-radius: 13px; background: var(--ink); color: #fff; font-size: 1.02rem; font-weight: 600; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1), opacity 0.2s; }
+.pad-put:not(:disabled):hover { transform: translateY(-2px) rotate(-1deg); }
+.pad-put:disabled { opacity: 0.35; cursor: default; }
+.pad-more { display: flex; gap: 18px; }
+.pad-more button, #pad-again { padding: 4px 0; border: 0; background: none; color: var(--muted); font-size: 0.95rem; text-decoration: underline; text-underline-offset: 3px; }
+.pad-more button:hover, #pad-again:hover { color: var(--text); }
+.pad-done { display: grid; gap: 12px; justify-items: start; max-width: 200px; }
+.pad-done[hidden] { display: none; }
+.pad-done p { margin: 0; font: 400 1.35rem/1.15 var(--pen); color: var(--coral); }
+.pad.done .pad-pens, .pad.done .pad-put, .pad.done .pad-more { display: none; }
+.pad.done .pad-sheet svg { cursor: default; touch-action: auto; }
+.year-page { position: relative; margin-top: 44px; }
+.year-page canvas { display: block; width: 100%; }
+.year-today { position: absolute; overflow: visible; pointer-events: none; fill: none; stroke: var(--coral); stroke-width: 3; stroke-linecap: round; animation: today 1.8s ease-in-out infinite; }
+@keyframes today { 50% { transform: scale(1.16) rotate(8deg); } }
+.year-today.filled { animation: none; }
+.year-peek { position: absolute; left: 0; top: 0; z-index: 4; width: 92px; margin: -46px 0 0 -46px; opacity: 0; pointer-events: none; transition: opacity 0.12s; }
+.year-peek.on { opacity: 1; }
+.year-peek svg { display: block; width: 92px; height: 92px; padding: 12px; background: #fff; border-radius: 22px; box-shadow: var(--shadow); transform: rotate(var(--r, -4deg)); overflow: visible; }
+.year-peek span { position: absolute; left: 50%; top: 100%; margin-top: 4px; transform: translateX(-50%); padding: 3px 10px 4px; border-radius: 999px; background: var(--text); color: #fff; font: 400 0.95rem/1.2 var(--pen); white-space: nowrap; }
+.year-fly { position: fixed; z-index: 60; left: 0; top: 0; overflow: visible; pointer-events: none; transform-origin: 0 0; }
+@media (max-width: 460px) { .pad { gap: 18px; } .pad-date { font-size: 0.92rem; } .pad-sheet { width: 178px; } .pad-pens { grid-template-columns: repeat(4, 30px); gap: 6px; } .pad-pens button { width: 30px; height: 30px; } .pad-more { flex-direction: column; gap: 4px; align-items: start; } .pad-put { padding: 12px 13px; font-size: 0.95rem; white-space: nowrap; } }
+@media (prefers-reduced-motion: reduce) { .year-today { animation: none; } }
+
+/* Travels: each screen with its own words under it. */
+.travels .shot h3 { margin: 40px 0 6px; font-size: 1.6rem; }
+.travels .shot p { margin: 0; color: var(--muted); max-width: 19em; }
+@media (min-width: 720px) { .travels-shots { max-width: none; gap: 44px; } }
+@media (max-width: 719px) { .travels-shots .shot { flex: 0 0 76%; scroll-snap-align: center; } .travels .shot h3 { margin-top: 24px; } }
+
+/* Everything else, on stickers: what the rows above have not shown yet. */
+.bits { list-style: none; margin: 44px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px 20px; }
+@media (min-width: 900px) { .bits { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 32px; } }
+.bits li { display: grid; justify-items: center; align-content: start; gap: 4px; }
+.bits .sticker { width: 84px; height: 84px; margin-bottom: 10px; fill: none; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.35s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.bits li:nth-child(odd) .sticker { transform: rotate(-6deg); }
+.bits li:nth-child(even) .sticker { transform: rotate(5deg); }
+.bits li:hover .sticker { transform: rotate(0) scale(1.14); }
+.bits b { font: 400 1.4rem/1.15 var(--pen); -webkit-text-stroke: 0.03em currentColor; }
+.bits li > span:last-child { color: var(--muted); font-size: 0.98rem; line-height: 1.4; max-width: 15em; }
+
+/* Free and Plus as two sheets lying side by side, the paid one taped over the edge. */
+.sheets { display: grid; gap: 28px; max-width: 900px; margin: 44px auto 0; text-align: left; }
+.sheet { position: relative; padding: 34px 32px 36px; background: #fff; border-radius: 5px; box-shadow: var(--shadow-sm); }
+.sheet h3 { font-size: 2.1rem; }
+.sheet h3, .travels .shot h3 { -webkit-text-stroke: 0.03em currentColor; paint-order: stroke fill; }
+.sheet > p { margin: 6px 0 22px; color: var(--muted); }
+.sheet ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.sheet li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px; line-height: 1.4; }
+.sheet li svg { width: 22px; height: 22px; fill: none; stroke: #3FB27F; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.sheet-plus { background: #FFF3C9; box-shadow: var(--shadow); }
+.sheet-plus::before { content: ""; position: absolute; top: -12px; left: 50%; width: 110px; height: 26px; transform: translateX(-50%) rotate(-2deg); background: rgba(255, 94, 77, 0.55); }
+.sheet-plus > p { color: #5A4A2C; }
+.sheet-plus li svg { stroke: var(--coral); }
+@media (min-width: 800px) { .sheets { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 0; align-items: start; } .sheet { transform: rotate(-1.2deg); margin-top: 26px; } .sheet-plus { transform: rotate(1.2deg); margin: 0 0 0 -14px; } }

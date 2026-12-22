@@ -219,3 +219,245 @@ document.querySelectorAll('.phone.tilt').forEach((phone) => {
     x0 = null;
   }, { passive: true });
 })();
+
+// Draw today: a sample year of doodles on one canvas, the last square left empty for the
+// visitor. What they draw on the pad (or have picked for them) flies into that square and is
+// kept in this browser alone, so whoever comes back finds their days still in the year.
+(() => {
+  const page = document.getElementById('year-page');
+  if (!page) return;
+  const $ = (id) => document.getElementById(id);
+  const canvas = $('year-canvas'), ring = $('year-today'), peek = $('year-peek');
+  const pad = $('pad'), ink = $('pad-ink'), put = $('pad-put');
+  const ctx = canvas.getContext('2d');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg', KEY = 'boop-days', DAYS = 365;
+  const pens = { Coral: '#FF6B5E', Orange: '#FFA23A', Yellow: '#E7B92F', Green: '#3FB27F', Teal: '#2FB5B0', Blue: '#4AA8F0', Ink: '#2B3AC9', Violet: '#8B6CF0', Pink: '#F06FB3', Clay: '#B07A4F' };
+  const colours = Object.values(pens);
+
+  const now = new Date();
+  const dateOf = (i) => new Date(now.getFullYear(), now.getMonth(), now.getDate() - (DAYS - 1 - i));
+  const keyOf = (d) => [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-');
+  const long = (d) => d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  let kept = {};
+  try { kept = JSON.parse(localStorage.getItem(KEY)) || {}; } catch {}
+  const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(kept)); } catch {} };
+
+  // A day is a colour and the lines of its doodle: { c, d: [path, ...] }.
+  const days = new Array(DAYS).fill(null);
+  let library = [], cols = 31, cell = 0, offset = 0, shown = 0, started = false;
+  const last = DAYS - 1;
+
+  const paths = (svg, day) => {
+    svg.style.setProperty('--c', day.c);
+    svg.replaceChildren(...day.d.map((d) => {
+      const path = document.createElementNS(NS, 'path');
+      path.setAttribute('d', d);
+      return path;
+    }));
+  };
+  const place = (i) => [((i + offset) % cols) * cell, Math.floor((i + offset) / cols) * cell];
+
+  const paint = (i) => {
+    const day = days[i];
+    if (!day) return;
+    const [x, y] = place(i), scale = (cell * 0.94) / 40;
+    ctx.save();
+    ctx.translate(x + cell * 0.03, y + cell * 0.03);
+    ctx.scale(scale, scale);
+    ctx.lineWidth = 2.1; ctx.lineCap = ctx.lineJoin = 'round'; ctx.strokeStyle = day.c;
+    day.ink ??= day.d.map((d) => new Path2D(d));
+    day.ink.forEach((line) => ctx.stroke(line));
+    ctx.restore();
+  };
+
+  const layout = () => {
+    const width = page.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
+    if (!width) return;
+    cols = width >= 1000 ? 31 : width >= 600 ? 24 : 19;
+    cell = width / cols;
+    const rows = Math.ceil(DAYS / cols);
+    offset = rows * cols - DAYS; // today always closes the last row
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(rows * cell * dpr);
+    canvas.style.height = `${rows * cell}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    for (let i = 0; i < shown; i++) paint(i);
+    const [x, y] = place(last);
+    Object.assign(ring.style, { left: `${x - cell * 0.12}px`, top: `${y - cell * 0.12}px`, width: `${cell * 1.24}px`, height: `${cell * 1.24}px` });
+    peek.classList.remove('on');
+  };
+
+  // The year draws itself in, first day to last, once it is in view.
+  const start = () => {
+    if (started || !library.length) return;
+    started = true;
+    if (reduced) { shown = DAYS; return layout(); }
+    const t0 = performance.now(), ms = 1800;
+    const step = (t) => {
+      const to = Math.min(DAYS, Math.ceil(((t - t0) / ms) * DAYS));
+      while (shown < to) paint(shown++);
+      if (shown < DAYS) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  let near = false;
+  const load = async () => {
+    const text = await (await fetch('img/doodles.svg')).text();
+    const doc = new DOMParser().parseFromString(text, 'image/svg+xml');
+    library = [...doc.querySelectorAll('symbol')].filter((s) => /^d\d+$/.test(s.id))
+      .map((s) => [...s.querySelectorAll('path')].map((p) => p.getAttribute('d')));
+    let seed = 23;
+    const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    let deck = [];
+    for (let i = 0; i < DAYS; i++) {
+      if (!deck.length) deck = library.map((_, n) => n).sort(() => random() - 0.5);
+      const sample = { c: colours[Math.floor(random() * colours.length)], d: library[deck.pop()] };
+      const own = kept[keyOf(dateOf(i))];
+      days[i] = own && Array.isArray(own.d) ? { c: own.c, d: own.d } : i === last ? null : sample;
+    }
+    if (days[last]) { paths(ink, days[last]); finished(); }
+    if (near) start();
+  };
+  // Fetched only as the visitor comes near, so the hero's film has the network to itself.
+  new IntersectionObserver(([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    load().catch(() => { page.hidden = true; });
+  }, { rootMargin: '600px 0px' }).observe(page);
+  new IntersectionObserver(([entry], watch) => {
+    if (!entry.isIntersecting) return;
+    watch.disconnect();
+    near = true;
+    start();
+  }, { threshold: 0.15 }).observe(page);
+  new ResizeObserver(layout).observe(page);
+
+  // A day under the pointer comes up large with its date.
+  const look = (e) => {
+    const box = canvas.getBoundingClientRect();
+    const col = Math.floor((e.clientX - box.left) / cell), row = Math.floor((e.clientY - box.top) / cell);
+    const i = row * cols + col - offset;
+    if (col < 0 || col >= cols || i < 0 || i >= shown || !days[i]) return peek.classList.remove('on');
+    if (peek.dataset.i !== String(i) || !peek.classList.contains('on')) {
+      peek.dataset.i = i;
+      paths(peek.firstElementChild, days[i]);
+      peek.lastElementChild.textContent = i === last ? 'Today' : long(dateOf(i));
+      peek.style.setProperty('--r', `${(i % 3) * 5 - 5}deg`);
+      const [x, y] = place(i);
+      const cx = Math.min(Math.max(x + cell / 2, 46), page.clientWidth - 46);
+      peek.style.transform = `translate(${cx}px, ${y + cell / 2}px)`;
+      peek.classList.add('on');
+    }
+  };
+  canvas.addEventListener('pointermove', look);
+  canvas.addEventListener('pointerdown', look);
+  canvas.addEventListener('pointerleave', () => peek.classList.remove('on'));
+
+  // The pad.
+  $('pad-date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const drawing = { c: pens.Coral, d: [] };
+  let line = null, done = false;
+  const redraw = () => {
+    paths(ink, drawing);
+    pad.classList.toggle('drawn', drawing.d.length > 0);
+    put.disabled = !drawing.d.length;
+  };
+  for (const [name, colour] of Object.entries(pens)) {
+    const pen = document.createElement('button');
+    pen.type = 'button';
+    pen.style.setProperty('--c', colour);
+    pen.setAttribute('aria-label', name);
+    pen.setAttribute('aria-pressed', colour === drawing.c);
+    pen.addEventListener('click', () => {
+      drawing.c = colour;
+      $('pad-pens').querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', b === pen));
+      redraw();
+    });
+    $('pad-pens').append(pen);
+  }
+  const at = (e) => {
+    const box = ink.getBoundingClientRect(); // the sheet lies a touch askew; the pen's width hides it
+    const clamp = (v) => Math.min(38.8, Math.max(1.2, v * 40)).toFixed(1);
+    return `${clamp((e.clientX - box.left) / box.width)} ${clamp((e.clientY - box.top) / box.height)}`;
+  };
+  ink.addEventListener('pointerdown', (e) => {
+    if (done || line !== null || drawing.d.length > 60) return;
+    e.preventDefault();
+    ink.setPointerCapture(e.pointerId);
+    const p = at(e);
+    line = e.pointerId;
+    drawing.d = [...drawing.d, `M${p}L${p}`];
+    redraw();
+  });
+  ink.addEventListener('pointermove', (e) => {
+    if (e.pointerId !== line) return;
+    const n = drawing.d.length - 1;
+    if (drawing.d[n].length < 6000) drawing.d[n] += `L${at(e)}`;
+    ink.lastElementChild.setAttribute('d', drawing.d[n]);
+  });
+  const lift = (e) => { if (e.pointerId === line) line = null; };
+  ink.addEventListener('pointerup', lift);
+  ink.addEventListener('pointercancel', lift);
+
+  $('pad-clear').addEventListener('click', () => { drawing.d = []; redraw(); });
+  $('pad-pick').addEventListener('click', async () => {
+    if (!library.length) return;
+    drawing.d = library[Math.floor(Math.random() * library.length)];
+    redraw();
+  });
+
+  const finished = () => {
+    done = true;
+    pad.classList.add('done', 'drawn');
+    ring.classList.add('filled');
+    $('pad-said').textContent = `${long(now)} is in. Tomorrow gets a square of its own.`;
+    $('pad-done').hidden = false;
+  };
+  put.addEventListener('click', async () => {
+    if (!drawing.d.length || done || !library.length) return;
+    const day = { c: drawing.c, d: drawing.d };
+    done = true;
+    put.disabled = true;
+    kept[keyOf(now)] = day;
+    keep();
+    const from = ink.getBoundingClientRect();
+    const target = ring.getBoundingClientRect();
+    if (!reduced) {
+      // On a phone the square may lie below the window: the page goes there with the doodle.
+      const over = target.bottom + 40 - innerHeight;
+      if (over > 0) scrollBy({ top: over, behavior: 'smooth' });
+      const fly = document.createElementNS(NS, 'svg');
+      fly.setAttribute('viewBox', '0 0 40 40');
+      fly.setAttribute('class', 'year-fly');
+      fly.style.width = fly.style.height = `${from.width}px`;
+      paths(fly, day);
+      document.body.append(fly);
+      const y = target.top - Math.max(0, over), size = target.width / from.width;
+      await fly.animate([
+        { transform: `translate(${from.left}px, ${from.top}px) scale(1)` },
+        { transform: `translate(${(from.left + target.left) / 2}px, ${from.top - 70}px) scale(0.8) rotate(-14deg)`, offset: 0.35 },
+        { transform: `translate(${target.left}px, ${y}px) scale(${size})` },
+      ], { duration: 950, easing: 'cubic-bezier(0.5, 0, 0.3, 1)' }).finished;
+      fly.remove();
+      ring.animate([{ transform: 'scale(1)' }, { transform: 'scale(2.1) rotate(20deg)' }, { transform: 'scale(1)' }], { duration: 520, easing: 'cubic-bezier(0.3, 1.6, 0.5, 1)' });
+    }
+    days[last] = day;
+    if (shown === DAYS) paint(last);
+    finished();
+  });
+  $('pad-again').addEventListener('click', () => {
+    done = false;
+    days[last] = null;
+    delete kept[keyOf(now)];
+    keep();
+    drawing.d = [];
+    pad.classList.remove('done');
+    $('pad-done').hidden = true;
+    ring.classList.remove('filled');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    layout();
+    redraw();
+  });
+})();
