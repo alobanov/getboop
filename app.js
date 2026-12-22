@@ -194,6 +194,8 @@ document.querySelectorAll('.phone.tilt').forEach((phone) => {
   };
 
   tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i, i > at ? 1 : -1)));
+  // A link elsewhere on the page to one of the slides turns to it on its way down.
+  document.querySelectorAll('[data-tour]').forEach((link) => link.addEventListener('click', () => show(+link.dataset.tour)));
   tour.querySelector('.tour-arrow.prev').addEventListener('click', () => show(at - 1, -1));
   tour.querySelector('.tour-arrow.next').addEventListener('click', () => show(at + 1, 1));
   tour.addEventListener('keydown', (e) => {

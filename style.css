@@ -762,21 +762,15 @@ img.app-icon { display: block; object-fit: cover; }
 @media (min-width: 800px) { .sheets { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 0; align-items: start; } .sheet { transform: rotate(-1.2deg); margin-top: 26px; } .sheet-plus { transform: rotate(1.2deg); margin: 0 0 0 -14px; } }
 
 /* The hero on plain paper: no light behind it, the bar clear until the page moves, a poster
-   of a headline, and beside its last word a photo and the crayon sketch made of it. */
+   of a headline, what the diary is for in three, and three more on a quiet line under them. */
 .hero-band::before { content: none; }
-.hl .pile { white-space: normal; }
 .topbar.clear { transition: box-shadow 0.25s ease, background 0.25s ease; }
 .topbar.clear:not(.scrolled) { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .brand img { width: 40px; height: 40px; border-radius: 10px; transform: rotate(-5deg); box-shadow: 0 0 0 2.5px #fff, var(--shadow-sm); }
 .hero .pill { text-decoration: none; }
-.hero h1 { margin: 20px 0 clamp(28px, 0.34em, 42px); font-size: min(19.4vw, 7.6rem); line-height: 1; }
-@media (min-width: 940px) { .hero h1 { font-size: clamp(5.7rem, 9.8vw, 7.6rem); } }
+.hero h1 { margin: 20px 0 clamp(20px, 0.32em, 28px); font-size: min(14.2vw, 5.8rem); line-height: 1; }
+@media (min-width: 940px) { .hero h1 { font-size: clamp(4rem, 7.3vw, 5.7rem); } }
 .hero .sub { max-width: 27em; text-wrap: pretty; }
-.pile { position: absolute; left: calc(100% + 0.26em); bottom: -0.04em; width: 2.1em; height: 1.5em; }
-.pile img { position: absolute; }
-.pile-photo { left: 0; bottom: 0; width: 1.18em; height: auto; padding: 0.06em 0.06em 0.2em; background: #fff; border-radius: 3px; box-shadow: var(--shadow); transform: rotate(-7deg); }
-.pile-sketch { right: 0; bottom: -0.02em; width: 0.92em; height: auto; transform: rotate(8deg); filter: drop-shadow(2.5px 0 0 #fff) drop-shadow(-2.5px 0 0 #fff) drop-shadow(0 2.5px 0 #fff) drop-shadow(0 -2.5px 0 #fff) drop-shadow(0 8px 10px rgba(23, 24, 29, 0.25)); }
-
 /* Music: the record in front, the month's list behind it, the words beside them. */
 .music { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) { .music { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; } .music-media { order: -1; } }
@@ -790,3 +784,9 @@ img.app-icon { display: block; object-fit: cover; }
 /* The bar between a phone's and a wide window's: links on one line, the last two left to the footer. */
 .top nav a.link { white-space: nowrap; }
 @media (max-width: 1080px) { .top nav a.link[href^="support"], .top nav a.link[href^="changelog"] { display: none; } }
+/* The hero's second line of things: smaller, each leading to its own part of the page. */
+.also { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 18px; }
+@media (min-width: 640px) { .also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; } }
+.also a { display: inline-flex; align-items: center; gap: 8px; color: var(--text); font: 400 1.15rem/1.15 var(--pen); text-decoration: none; }
+.also a:hover { color: var(--coral); }
+.also .sticker { filter: url(#sticker-sm); width: 34px; height: 34px; padding: 3px; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
